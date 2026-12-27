@@ -1,8 +1,8 @@
-# Conjug
+# conjug
 A cli app that conjugates verbs (en/fr/de)
-![screenshot](screenshot.png)
+![screenshot](screenshot.jpg)
 
-## Setup
+## setup
 1- clone the repo
 ```bash
 git clone https://github.com/karim-xyz/conjug
@@ -15,7 +15,7 @@ pip install -r requirements.txt # a venv is recommended
 ```
 note: typer is set to <0.29 for it to work in termux (my current setup), newer versions should work fine on pc
 
-## Commands
+## usage
 python3 main.py get language verb
 
 example:

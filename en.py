@@ -48,9 +48,10 @@ def makeTable(d):
     table.add_column("Past", justify="full")
     
     for i in range(7):
-        try:
+        if len(d["past"])==7:
             table.add_row(d["rows"][i], d["present"][i], d["past"][i], end_section=True)
-        except IndexError:
-            table.add_row(d["rows"][i], d["present"][i], d["past"][i-1], end_section=True)
+        else:
+            if i>=3: table.add_row(d["rows"][i], d["present"][i], d["past"][i-1], end_section=True)
+            else: table.add_row(d["rows"][i], d["present"][i], d["past"][i], end_section=True)
     
     return table
