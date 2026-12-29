@@ -1,14 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
-from rich.table import Table
 
-def structure(name):
+def structure(inf):
     return {
-    "name": name,
-    "rows": [],
-    "present": [],
-    "past": []
-}
+        "bare": inf,
+        "rows": [],
+        "Present": [],
+        "Past": []
+    }
 
 class EnVerb:
     def __init__(self, v):
@@ -18,7 +17,7 @@ class EnVerb:
         self.soup = BeautifulSoup(page.content, 'html.parser')
         self.result = structure(v)
     
-    def accumulate(self):
+    def navigate(self):
         table = self.soup.find("table", class_="inflection-table")
         wrow = table.find("a", string="present tense").parent.parent
         for row in wrow.find_next_siblings("tr"):
@@ -33,25 +32,12 @@ class EnVerb:
                         if p.find("†")==-1 and p.find("1")==-1:
                             v = v+p if len(v)==0 else v+"/"+p
                     if i%2 == 0:
-                        self.result["present"].append(v)
+                        self.result["Present"].append(v)
                     else:
-                        self.result["past"].append(v)
+                        self.result["Past"].append(v)
+                        if column.get("rowspan", 1)=="2":
+                            self.result["Past"].append(v)
             for r in row.find_all("th"):
                 self.result["rows"].append(r.get_text())
         return self.result
 
-def makeTable(d):
-    table = Table(title="to "+d["name"], caption=f"scraped from en.wkitionary.org")
-    
-    table.add_column()
-    table.add_column("Present", justify="full")
-    table.add_column("Past", justify="full")
-    
-    for i in range(7):
-        if len(d["past"])==7:
-            table.add_row(d["rows"][i], d["present"][i], d["past"][i], end_section=True)
-        else:
-            if i>=3: table.add_row(d["rows"][i], d["present"][i], d["past"][i-1], end_section=True)
-            else: table.add_row(d["rows"][i], d["present"][i], d["past"][i], end_section=True)
-    
-    return table
